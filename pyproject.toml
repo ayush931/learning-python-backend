@@ -1,0 +1,19 @@
+[project]
+name = "learning-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "ayush931", email = "ayushkumar9315983@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.1",
+    "pydantic-settings>=2.16.4",
+    "uvicorn>=0.57.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.7",
+]
