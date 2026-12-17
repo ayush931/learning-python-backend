@@ -3,6 +3,9 @@ from pydantic import BaseModel
 
 from config import settings
 
+from app.routes.health import health_router
+from app.routes.user import user_router
+
 app = FastAPI()
 
 
@@ -12,15 +15,13 @@ class LoginData(BaseModel):
     password: str
     phone: int
 
+# http://localhost:8000/api/v1/health/
+app.include_router(health_router, prefix=settings.API_PREFIX)
+app.include_router(user_router, prefix=settings.API_PREFIX)
 
 @app.get("/ping", status_code=status.HTTP_302_FOUND)  # route
 def root():  # controller
     return {"message": "welcome to backend"}
-
-
-@app.post("/health")
-def get_health():
-    return {"message": "backend is healthy"}
 
 
 # params
